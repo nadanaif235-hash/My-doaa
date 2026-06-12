@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>دعوة خاصة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pastel-yellow: #fff9c4;
+            --soft-gold: #fbc02d;
+            --text-color: #5d4037;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #fff9c4, #ffe0b2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Tajawal', sans-serif;
+            color: var(--text-color);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            width: 90%;
+            max-width: 450px;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .ticket-box {
+            background: #fff;
+            border: 2px dashed var(--soft-gold);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 15px;
+            position: relative;
+        }
+
+        h1 { color: #f57f17; font-size: 1.8rem; margin-bottom: 10px; }
+        
+        .timer { font-weight: bold; color: #5d4037; margin: 15px 0; font-size: 1.1rem; }
+
+        .btn-group { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+
+        button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-accept { background: var(--soft-gold); color: white; }
+        .btn-reject { background: #eee; color: #777; }
+        button:hover { transform: scale(1.05); }
+
+        #response-area {
+            margin-top: 25px;
+            padding: 15px;
+            font-size: 1.2rem;
+            min-height: 50px;
+            border-radius: 15px;
+            background: #fff9c4;
+            display: none;
+            animation: fadeIn 0.8s;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>دعوة سينمائية خاصة</h1>
+    <p>بكل حب، بانتظارك يا روح قلبي ✨</p>
+    
+    <div class="ticket-box">
+        <div style="font-size: 40px;">🎬</div>
+        <div style="font-weight: bold; font-size: 1.3rem;">موعدنا المنتظر</div>
+        <p>الاثنين | الساعة 1:00 ظهراً</p>
+        <p>المرافقة: حبيبتك وروحك</p>
+    </div>
+
+    <div id="timer" class="timer">جاري التحميل...</div>
+
+    <div class="btn-group">
+        <button class="btn-accept" onclick="showResponse(true)">أقبل الدعوة</button>
+        <button class="btn-reject" onclick="showResponse(false)">أعتذر</button>
+    </div>
+
+    <div id="response-area"></div>
+    
+    <p style="margin-top: 20px; font-size: 0.9rem; color: #888;">بانتظار موافقتك الجميلة 🤍</p>
+</div>
+
+<script>
+    const targetDate = new Date("June 15, 2026 13:00:00").getTime();
+    
+    setInterval(() => {
+        const now = new Date().getTime();
+        const dist = targetDate - now;
+        const d = Math.floor(dist / (1000 * 60 * 60 * 24));
+        const h = Math.floor((dist % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((dist % (1000 * 60 * 60)) / (1000 * 60));
+        document.getElementById("timer").innerHTML = `باقي على لقائنا: ${d} يوم و ${h} ساعة و ${m} دقيقة`;
+    }, 1000);
+
+    function showResponse(accepted) {
+        const area = document.getElementById("response-area");
+        area.style.display = "block";
+        if(accepted) {
+            area.innerHTML = "🎉 يا فرحة قلبي! بانتظارك يا أجمل إنسانة 🤍✨";
+        } else {
+            area.innerHTML = "🥺 لا يمكنني قبول هذا الرد، ننتظر منكِ الموافقة فقط! 💖";
+        }
+    }
+</script>
+
+</body>
+</html>
